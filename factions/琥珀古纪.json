@@ -1,0 +1,2201 @@
+{
+ "format": "towerwar-faction",
+ "version": 1,
+ "id": "amber",
+ "name": "琥珀古纪",
+ "short": "琥珀",
+ "motto": "松脂凝万古，狂兽破封出。",
+ "desc": "封存于金黄松脂中的远古巨虫与史前狂兽。金珀结晶既是坚不可摧的甲壳，又能化作粘稠树脂泥沼迟滞敌群；负伤破珀后陷入原始狂怒。",
+ "emblem": "orc",
+ "emblem_draw": {
+  "outline": "#261004",
+  "outline_w": 0.05,
+  "shapes": [
+   {
+    "kind": "poly",
+    "pts": [
+     [
+      0,
+      -0.95
+     ],
+     [
+      0.56,
+      -0.3
+     ],
+     [
+      0.64,
+      0.26
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8
+     ],
+     [
+      -0.64,
+      0.26
+     ],
+     [
+      -0.56,
+      -0.3
+     ]
+    ],
+    "color": "p"
+   },
+   {
+    "kind": "poly",
+    "pts": [
+     [
+      0,
+      -0.66
+     ],
+     [
+      0.34,
+      -0.22
+     ],
+     [
+      0.4,
+      0.22
+     ],
+     [
+      0.18,
+      0.56
+     ],
+     [
+      -0.18,
+      0.56
+     ],
+     [
+      -0.4,
+      0.22
+     ],
+     [
+      -0.34,
+      -0.22
+     ]
+    ],
+    "color": "s"
+   },
+   {
+    "kind": "poly",
+    "pts": [
+     [
+      -0.1,
+      0.34
+     ],
+     [
+      0.08,
+      -0.18
+     ],
+     [
+      0.34,
+      -0.02
+     ],
+     [
+      0.12,
+      0.4
+     ]
+    ],
+    "color": "a"
+   },
+   {
+    "kind": "circle",
+    "x": -0.2,
+    "y": -0.3,
+    "r": 0.09,
+    "color": "a"
+   },
+   {
+    "kind": "arc",
+    "x": 0,
+    "y": -0.1,
+    "rx": 0.46,
+    "ry": 0.56,
+    "a0": 200,
+    "a1": 340,
+    "w": 0.04,
+    "color": "a"
+   }
+  ]
+ },
+ "color": [
+  232,
+  142,
+  24
+ ],
+ "color2": [
+  255,
+  224,
+  130
+ ],
+ "accent": [
+  158,
+  245,
+  76
+ ],
+ "dark": [
+  68,
+  32,
+  8
+ ],
+ "passive": {
+  "name": "破珀狂暴",
+  "desc": "狂怒古兽生命低于55%时晶壳迸裂，攻速+38%、移速+14%；全体单位脱战4秒后每秒恢复1.2%最大生命。",
+  "traits": {
+   "ooc_regen": 0.012,
+   "ooc_delay": 4.0,
+   "berserk_hp": 0.55,
+   "berserk_as": 0.38,
+   "berserk_ms": 0.14
+  }
+ },
+ "progression": {
+  "name": "古纪苏醒",
+  "points_per_cost": 1.0,
+  "pct_per_point": 0.1,
+  "initial_pct": 0.0,
+  "trigger_every": 30.0,
+  "cast_all": true,
+  "hp_per_pct": {
+   "1": 0.2,
+   "2": 0.25,
+   "3": 0.4,
+   "4": 0.6
+  },
+  "shield_per_pct": {
+   "1": 0.1,
+   "2": 0.2,
+   "3": 0.35,
+   "4": 0.5
+  }
+ },
+ "spell": {
+  "name": "松脂凝封",
+  "desc": "引爆大片远古树脂将最密集的敌群粘连禁锢3.2秒并持续腐蚀，同时为范围内古纪巨兽恢复22%生命。古纪成长达到80%后进化为琥珀星陨。",
+  "template": "elf",
+  "params": {
+   "search_r": 210,
+   "root_r": 265,
+   "root_t": 3.2,
+   "dps": 32,
+   "heal": 0.22
+  },
+  "switch": {
+   "on": "progression",
+   "pct": 80,
+   "to": {
+    "name": "琥珀星陨",
+    "desc": "古纪复苏达到80%后，从天穹砸落5枚巨型石化琥珀晶核，对密集敌群造成毁灭性范围轰击。",
+    "template": "mech",
+    "params": {
+     "strikes": 5,
+     "search_r": 95,
+     "strike_r": 95,
+     "strike_dmg": 185,
+     "delay": 0.9,
+     "gap": 0.22
+    }
+   }
+  }
+ },
+ "tower": {
+  "name": "万古松脂母巢塔",
+  "base": "boulder",
+  "attack": {
+   "range": 290,
+   "cd": 1.85,
+   "air": true,
+   "aim": "densest",
+   "heal_pulse": 8.25,
+   "behaviors": [
+    {
+     "type": "projectile",
+     "motion": "ballistic",
+     "dmg": 53.62,
+     "splash": 72,
+     "splash_pct": 0.7,
+     "siege": 1.4,
+     "flight": 0.85,
+     "dtype": "magic",
+     "proj": "boulder",
+     "slow": [
+      0.35,
+      2.2
+     ]
+    },
+    {
+     "type": "projectile",
+     "motion": "homing",
+     "dmg": 16.5,
+     "count": 2,
+     "speed": 580,
+     "dtype": "phys",
+     "proj": "thorn"
+    }
+   ]
+  },
+  "draw": {
+   "guard": {
+    "outline": "#261004",
+    "outline_w": 0.06,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0,
+      "w": 176,
+      "h": 36,
+      "color": "d",
+      "alpha": 170
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -78,
+        0
+       ],
+       [
+        -56,
+        -42
+       ],
+       [
+        56,
+        -42
+       ],
+       [
+        78,
+        0
+       ]
+      ],
+      "color": "bark_d"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -52,
+        -32
+       ],
+       [
+        -38,
+        -125
+       ],
+       [
+        38,
+        -125
+       ],
+       [
+        52,
+        -32
+       ]
+      ],
+      "color": "bark"
+     },
+     {
+      "kind": "bar",
+      "x1": -46,
+      "y1": -18,
+      "x2": -74,
+      "y2": 4,
+      "w": 12,
+      "color": "bark_d",
+      "mirror": true
+     },
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": -92,
+      "w": 56,
+      "h": 68,
+      "color": "p"
+     },
+     {
+      "kind": "ellipse",
+      "x": -6,
+      "y": -98,
+      "w": 34,
+      "h": 44,
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -56,
+        -118
+       ],
+       [
+        56,
+        -118
+       ],
+       [
+        42,
+        -162
+       ],
+       [
+        -42,
+        -162
+       ]
+      ],
+      "color": "bark_d"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0,
+        -198
+       ],
+       [
+        38,
+        -172
+       ],
+       [
+        24,
+        -142
+       ],
+       [
+        -24,
+        -142
+       ],
+       [
+        -38,
+        -172
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0,
+        -192
+       ],
+       [
+        22,
+        -170
+       ],
+       [
+        12,
+        -148
+       ],
+       [
+        -12,
+        -148
+       ],
+       [
+        -22,
+        -170
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "rect",
+      "x": -18,
+      "y": -232,
+      "w": 36,
+      "h": 44,
+      "rad": 8,
+      "color": "p"
+     },
+     {
+      "kind": "rect",
+      "x": -10,
+      "y": -224,
+      "w": 20,
+      "h": 28,
+      "rad": 5,
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": 0,
+      "y": -182,
+      "r": 12,
+      "color": "a"
+     },
+     {
+      "kind": "circle",
+      "x": -34,
+      "y": -132,
+      "r": 9,
+      "color": "p",
+      "mirror": true
+     }
+    ]
+   },
+   "core": {
+    "outline": "#261004",
+    "outline_w": 0.06,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0,
+      "w": 268,
+      "h": 48,
+      "color": "d",
+      "alpha": 180
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -116,
+        0
+       ],
+       [
+        -88,
+        -56
+       ],
+       [
+        88,
+        -56
+       ],
+       [
+        116,
+        0
+       ]
+      ],
+      "color": "bark_d"
+     },
+     {
+      "kind": "bar",
+      "x1": -78,
+      "y1": -24,
+      "x2": -118,
+      "y2": 6,
+      "w": 16,
+      "color": "bark_d",
+      "mirror": true
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -82,
+        -46
+       ],
+       [
+        -62,
+        -185
+       ],
+       [
+        62,
+        -185
+       ],
+       [
+        82,
+        -46
+       ]
+      ],
+      "color": "bark"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -52,
+        -56
+       ],
+       [
+        -38,
+        -175
+       ],
+       [
+        38,
+        -175
+       ],
+       [
+        52,
+        -56
+       ]
+      ],
+      "color": "bark_d"
+     },
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": -118,
+      "w": 84,
+      "h": 98,
+      "color": "p"
+     },
+     {
+      "kind": "ellipse",
+      "x": -8,
+      "y": -124,
+      "w": 56,
+      "h": 68,
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": 0,
+      "y": -118,
+      "r": 16,
+      "color": "d"
+     },
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": -118,
+      "w": 18.0,
+      "h": 25.2,
+      "color": "a"
+     },
+     {
+      "kind": "circle",
+      "x": -1.92,
+      "y": -120.4,
+      "r": 3.12,
+      "color": "s"
+     },
+     {
+      "kind": "bar",
+      "x1": -68,
+      "y1": -175,
+      "x2": -108,
+      "y2": -248,
+      "w": 24,
+      "color": "p",
+      "mirror": true
+     },
+     {
+      "kind": "bar",
+      "x1": -68,
+      "y1": -178,
+      "x2": -102,
+      "y2": -242,
+      "w": 12,
+      "color": "s",
+      "mirror": true
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -84,
+        -178
+       ],
+       [
+        84,
+        -178
+       ],
+       [
+        66,
+        -198
+       ],
+       [
+        -66,
+        -198
+       ]
+      ],
+      "color": "bark_d"
+     },
+     {
+      "kind": "rect",
+      "x": -52,
+      "y": -292,
+      "w": 104,
+      "h": 96,
+      "rad": 16,
+      "color": "p"
+     },
+     {
+      "kind": "rect",
+      "x": -36,
+      "y": -280,
+      "w": 72,
+      "h": 72,
+      "rad": 12,
+      "color": "s"
+     },
+     {
+      "kind": "rect",
+      "x": -26,
+      "y": -332,
+      "w": 52,
+      "h": 48,
+      "rad": 10,
+      "color": "p"
+     },
+     {
+      "kind": "rect",
+      "x": -16,
+      "y": -324,
+      "w": 32,
+      "h": 34,
+      "rad": 6,
+      "color": "s"
+     },
+     {
+      "kind": "shade",
+      "x": 0,
+      "y": -252,
+      "r": 22,
+      "color": "a"
+     },
+     {
+      "kind": "ring",
+      "x": 0,
+      "y": -252,
+      "r": 34,
+      "w": 5,
+      "color": "d"
+     },
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": -338,
+      "w": 27.0,
+      "h": 37.8,
+      "color": "a"
+     },
+     {
+      "kind": "circle",
+      "x": -2.88,
+      "y": -341.6,
+      "r": 4.68,
+      "color": "s"
+     }
+    ]
+   }
+  }
+ },
+ "units": [
+  {
+   "role": "m1",
+   "name": "琥珀刀螳",
+   "hp": 113.0,
+   "armor": 0.16,
+   "speed": 62,
+   "r": 10,
+   "squad": 2,
+   "cost": 1,
+   "weight": 1.0,
+   "berserk": true,
+   "reassemble": 0.2,
+   "atk": {
+    "range": 16,
+    "cd": 0.82,
+    "air": false,
+    "aim": "nearest",
+    "behaviors": [
+     {
+      "type": "melee",
+      "dmg": 9.64
+     }
+    ]
+   },
+   "draw": {
+    "outline": "#261004",
+    "outline_w": 0.06,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 1.65,
+      "h": 0.28,
+      "color": "d",
+      "alpha": 145
+     },
+     {
+      "kind": "bar",
+      "x1": -0.25,
+      "y1": 0.35,
+      "x2": -0.58,
+      "y2": 0.88,
+      "w": 0.12,
+      "color": "d",
+      "mirror": true
+     },
+     {
+      "kind": "bar",
+      "x1": -0.15,
+      "y1": 0.2,
+      "x2": -0.45,
+      "y2": 0.72,
+      "w": 0.1,
+      "color": "p",
+      "mirror": true
+     },
+     {
+      "kind": "ellipse",
+      "x": -0.35,
+      "y": 0.22,
+      "w": 0.92,
+      "h": 0.56,
+      "color": "p"
+     },
+     {
+      "kind": "ellipse",
+      "x": -0.35,
+      "y": 0.18,
+      "w": 0.62,
+      "h": 0.34,
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.1,
+        0.2
+       ],
+       [
+        0.15,
+        -0.55
+       ],
+       [
+        0.38,
+        -0.48
+       ],
+       [
+        0.18,
+        0.28
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.08,
+        -0.52
+       ],
+       [
+        0.48,
+        -0.78
+       ],
+       [
+        0.56,
+        -0.42
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": 0.42,
+      "y": -0.62,
+      "r": 0.11,
+      "color": "a"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.32,
+        -0.35
+       ],
+       [
+        1.12,
+        -0.68
+       ],
+       [
+        0.95,
+        0.08
+       ],
+       [
+        0.45,
+        -0.05
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.38,
+        -0.28
+       ],
+       [
+        0.98,
+        -0.54
+       ],
+       [
+        0.85,
+        -0.02
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.22,
+        -0.12
+       ],
+       [
+        0.92,
+        -0.25
+       ],
+       [
+        0.78,
+        0.32
+       ]
+      ],
+      "color": "a"
+     }
+    ]
+   },
+   "desc": "成对出击的远古琥珀螳螂，双臂凝结锋利晶刃，负伤后攻速暴涨，碎裂时有20%几率由松脂重凝复苏。"
+  },
+  {
+   "role": "r1",
+   "name": "凝脂喷射虫",
+   "hp": 123.7,
+   "armor": 0.12,
+   "speed": 50,
+   "r": 11,
+   "squad": 1,
+   "cost": 1,
+   "weight": 1.0,
+   "berserk": true,
+   "atk": {
+    "range": 215,
+    "cd": 1.35,
+    "air": true,
+    "aim": "nearest",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "homing",
+      "dmg": 15.45,
+      "speed": 520,
+      "dtype": "magic",
+      "proj": "acid",
+      "slow": [
+       0.25,
+       1.8
+      ]
+     }
+    ]
+   },
+   "draw": {
+    "outline": "#261004",
+    "outline_w": 0.06,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 1.85,
+      "h": 0.3,
+      "color": "d",
+      "alpha": 150
+     },
+     {
+      "kind": "bar",
+      "x1": -0.45,
+      "y1": 0.45,
+      "x2": -0.68,
+      "y2": 0.88,
+      "w": 0.14,
+      "color": "d",
+      "mirror": true
+     },
+     {
+      "kind": "bar",
+      "x1": 0,
+      "y1": 0.48,
+      "x2": 0,
+      "y2": 0.9,
+      "w": 0.14,
+      "color": "d"
+     },
+     {
+      "kind": "ellipse",
+      "x": -0.22,
+      "y": 0.15,
+      "w": 1.45,
+      "h": 0.95,
+      "color": "p"
+     },
+     {
+      "kind": "ellipse",
+      "x": -0.25,
+      "y": 0.08,
+      "w": 1.05,
+      "h": 0.64,
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": -0.35,
+      "y": 0.05,
+      "r": 0.18,
+      "color": "a"
+     },
+     {
+      "kind": "circle",
+      "x": 0.48,
+      "y": 0.22,
+      "r": 0.34,
+      "color": "d"
+     },
+     {
+      "kind": "circle",
+      "x": 0.58,
+      "y": 0.15,
+      "r": 0.1,
+      "color": "a"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.35,
+      "y1": -0.18,
+      "x2": 0.95,
+      "y2": -0.45,
+      "w": 0.24,
+      "color": "p"
+     },
+     {
+      "kind": "circle",
+      "x": 0.98,
+      "y": -0.46,
+      "r": 0.14,
+      "color": "s"
+     }
+    ]
+   },
+   "desc": "背负硕大树脂囊的远古甲虫，喷射滚烫粘稠的松脂球减速敌军，并定期在敌阵脚下铺开凝脂陷阱。"
+  },
+  {
+   "role": "t2a",
+   "name": "金珀重甲蝎",
+   "hp": 492.7,
+   "armor": 0.34,
+   "speed": 48,
+   "r": 17,
+   "squad": 1,
+   "cost": 2,
+   "weight": 3.0,
+   "berserk": true,
+   "thorns": 0.22,
+   "shield": 52.6,
+   "atk": {
+    "range": 20,
+    "cd": 1.15,
+    "air": false,
+    "aim": "nearest",
+    "behaviors": [
+     {
+      "type": "melee",
+      "dmg": 22.29,
+      "cleave_r": 48,
+      "cleave_pct": 0.55
+     }
+    ]
+   },
+   "atk2": {
+    "range": 195,
+    "cd": 3.12,
+    "air": true,
+    "aim": "strongest",
+    "behaviors": [
+     {
+      "type": "beam",
+      "dmg": 18.78,
+      "splash": 32,
+      "width": 14,
+      "dtype": "magic",
+      "proj": "holybeam",
+      "burn": [
+       8,
+       2.0
+      ]
+     }
+    ]
+   },
+   "abilities": [
+    {
+     "name": "晶壳硬化",
+     "cd": 19.8,
+     "target": "self",
+     "behaviors": [
+      {
+       "type": "shield",
+       "amount": 79.78,
+       "mode": "restore"
+      },
+      {
+       "type": "heal",
+       "amount": 37.4,
+       "radius": 60,
+       "at": "self"
+      }
+     ]
+    }
+   ],
+   "draw": {
+    "outline": "#261004",
+    "outline_w": 0.06,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 2.6,
+      "h": 0.36,
+      "color": "d",
+      "alpha": 160
+     },
+     {
+      "kind": "bar",
+      "x1": -0.55,
+      "y1": 0.42,
+      "x2": -0.82,
+      "y2": 0.88,
+      "w": 0.16,
+      "color": "d",
+      "mirror": true
+     },
+     {
+      "kind": "bar",
+      "x1": -0.15,
+      "y1": 0.45,
+      "x2": -0.25,
+      "y2": 0.9,
+      "w": 0.16,
+      "color": "d",
+      "mirror": true
+     },
+     {
+      "kind": "ellipse",
+      "x": -0.05,
+      "y": 0.25,
+      "w": 1.85,
+      "h": 0.82,
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.65,
+        -0.12
+       ],
+       [
+        -0.25,
+        -0.58
+       ],
+       [
+        0.25,
+        -0.52
+       ],
+       [
+        0.55,
+        -0.08
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "arc",
+      "x": -0.45,
+      "y": -0.45,
+      "rx": 0.65,
+      "ry": 0.58,
+      "a0": 70,
+      "a1": 240,
+      "w": 0.24,
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.1,
+        -0.95
+       ],
+       [
+        0.48,
+        -1.12
+       ],
+       [
+        0.28,
+        -0.72
+       ]
+      ],
+      "color": "a"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.55,
+        0.1
+       ],
+       [
+        1.28,
+        -0.15
+       ],
+       [
+        1.18,
+        0.42
+       ],
+       [
+        0.62,
+        0.42
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.72,
+        0.12
+       ],
+       [
+        1.18,
+        -0.05
+       ],
+       [
+        1.08,
+        0.3
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": 0.65,
+      "y": 0.08,
+      "r": 0.1,
+      "color": "a"
+     }
+    ]
+   },
+   "desc": "身披厚重金珀晶甲的巨蝎，巨螯顺劈前排并反弹22%近战伤害，尾针蓄力发射焦灼琥珀射线。"
+  },
+  {
+   "role": "t2b",
+   "name": "琥珀翼龙骑",
+   "hp": 269.9,
+   "armor": 0.15,
+   "speed": 84,
+   "r": 15,
+   "squad": 1,
+   "cost": 2,
+   "weight": 3.0,
+   "flying": true,
+   "fly_z": 48,
+   "berserk": true,
+   "prefer": "backline",
+   "atk": {
+    "range": 195,
+    "cd": 1.15,
+    "air": true,
+    "aim": "backline",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "linear",
+      "dmg": 19.94,
+      "speed": 680,
+      "splash": 30,
+      "dtype": "phys",
+      "proj": "axe",
+      "on_hit": {
+       "slow": [
+        0.25,
+        1.5
+       ]
+      }
+     }
+    ]
+   },
+   "weapons": [
+    {
+     "range": 210,
+     "cd": 3.5,
+     "air": true,
+     "aim": "densest",
+     "unlock": 60,
+     "behaviors": [
+      {
+       "type": "projectile",
+       "motion": "ballistic",
+       "dmg": 32.85,
+       "splash": 58,
+       "flight": 0.65,
+       "dtype": "magic",
+       "proj": "boulder",
+       "burn": [
+        10,
+        2.0
+       ]
+      }
+     ]
+    }
+   ],
+   "draw": {
+    "outline": "#261004",
+    "outline_w": 0.06,
+    "shapes": [
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.1,
+        -0.05
+       ],
+       [
+        -1.35,
+        -0.88
+       ],
+       [
+        -0.95,
+        0.32
+       ],
+       [
+        -0.15,
+        0.25
+       ]
+      ],
+      "color": "p",
+      "mirror": true
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.15,
+        -0.05
+       ],
+       [
+        -1.05,
+        -0.68
+       ],
+       [
+        -0.75,
+        0.18
+       ]
+      ],
+      "color": "s",
+      "mirror": true
+     },
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.12,
+      "w": 1.25,
+      "h": 0.55,
+      "color": "d"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.45,
+        0.05
+       ],
+       [
+        1.28,
+        -0.12
+       ],
+       [
+        0.75,
+        0.32
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.35,
+        0.02
+       ],
+       [
+        -0.15,
+        -0.35
+       ],
+       [
+        0.55,
+        -0.15
+       ]
+      ],
+      "color": "a"
+     },
+     {
+      "kind": "circle",
+      "x": 0.72,
+      "y": 0.05,
+      "r": 0.08,
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": -0.05,
+      "y": -0.38,
+      "r": 0.22,
+      "color": "s"
+     },
+     {
+      "kind": "bar",
+      "x1": -0.15,
+      "y1": -0.25,
+      "x2": 0.65,
+      "y2": -0.52,
+      "w": 0.1,
+      "color": "a"
+     }
+    ]
+   },
+   "desc": "驾驭双翼流淌金珀光泽的史前翼龙，高速掠袭敌方后排投掷琥珀飞标；60%古纪苏醒后投掷熔脂炸弹。"
+  },
+  {
+   "role": "t3",
+   "name": "始祖剑齿猛犸",
+   "hp": 949.6,
+   "armor": 0.3,
+   "speed": 42,
+   "r": 22,
+   "squad": 1,
+   "cost": 5,
+   "weight": 8.0,
+   "berserk": true,
+   "regen": 12,
+   "shield": 99.4,
+   "aura": {
+    "kind": "chill",
+    "r": 140,
+    "val": 0.09
+   },
+   "atk": {
+    "range": 24,
+    "cd": 1.45,
+    "air": false,
+    "aim": "nearest",
+    "behaviors": [
+     {
+      "type": "melee",
+      "dmg": 37.54,
+      "cleave_r": 62,
+      "cleave_pct": 0.6,
+      "siege": 1.4
+     }
+    ]
+   },
+   "atk2": {
+    "range": 265,
+    "cd": 2.6,
+    "air": true,
+    "aim": "densest",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "ballistic",
+      "dmg": 47.48,
+      "splash": 68,
+      "flight": 0.8,
+      "dtype": "magic",
+      "proj": "boulder",
+      "slow": [
+       0.3,
+       2.0
+      ]
+     }
+    ]
+   },
+   "skills": [
+    {
+     "name": "stomp",
+     "cd": 11.25,
+     "r": 125,
+     "dmg": 82,
+     "stun": 0.4
+    }
+   ],
+   "draw": {
+    "outline": "#261004",
+    "outline_w": 0.06,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 2.9,
+      "h": 0.4,
+      "color": "d",
+      "alpha": 165
+     },
+     {
+      "kind": "rect",
+      "x": -0.82,
+      "y": 0.28,
+      "w": 0.36,
+      "h": 0.65,
+      "rad": 0.1,
+      "color": "fur_d",
+      "mirror": true
+     },
+     {
+      "kind": "ellipse",
+      "x": -0.1,
+      "y": 0.05,
+      "w": 2.15,
+      "h": 1.25,
+      "color": "fur"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.85,
+        -0.15
+       ],
+       [
+        -0.45,
+        -0.95
+       ],
+       [
+        0.05,
+        -0.85
+       ],
+       [
+        0.35,
+        -0.1
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.65,
+        -0.2
+       ],
+       [
+        -0.35,
+        -0.78
+       ],
+       [
+        0.0,
+        -0.7
+       ],
+       [
+        0.2,
+        -0.15
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": 0.62,
+      "y": -0.05,
+      "r": 0.48,
+      "color": "fur_d"
+     },
+     {
+      "kind": "arc",
+      "x": 0.95,
+      "y": 0.15,
+      "rx": 0.55,
+      "ry": 0.42,
+      "a0": 260,
+      "a1": 40,
+      "w": 0.18,
+      "color": "s"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.95,
+      "y1": 0.02,
+      "x2": 1.22,
+      "y2": 0.65,
+      "w": 0.2,
+      "color": "fur"
+     },
+     {
+      "kind": "circle",
+      "x": 0.78,
+      "y": -0.18,
+      "r": 0.1,
+      "color": "a"
+     }
+    ]
+   },
+   "desc": "背生巨型琥珀晶簇的史前猛犸，溢散的松脂气息令周围敌人减速18%，象牙冲撞与晶石抛射兼备，践踏震晕敌群。"
+  },
+  {
+   "role": "t4",
+   "name": "琥珀暴君龙王",
+   "hp": 1749.5,
+   "armor": 0.32,
+   "speed": 54,
+   "r": 26,
+   "squad": 1,
+   "cost": 12,
+   "weight": 18.0,
+   "berserk": true,
+   "regen": 18,
+   "shield": 217.4,
+   "aura": {
+    "kind": "command",
+    "r": 270,
+    "hp_mult": 1.1,
+    "dmg_mult": 1.1,
+    "exclude_tier": 4
+   },
+   "atk": {
+    "range": 28,
+    "cd": 1.1,
+    "air": false,
+    "aim": "nearest",
+    "behaviors": [
+     {
+      "type": "melee",
+      "dmg": 53.01,
+      "cleave_r": 72,
+      "cleave_pct": 0.65,
+      "siege": 1.5
+     }
+    ]
+   },
+   "atk2": {
+    "range": 210,
+    "cd": 1.8,
+    "air": true,
+    "aim": "densest",
+    "behaviors": [
+     {
+      "type": "cone",
+      "dmg": 29.81,
+      "angle": 48,
+      "dtype": "magic",
+      "proj": "flame",
+      "burn": [
+       14,
+       2.5
+      ],
+      "slow": [
+       0.3,
+       2.0
+      ]
+     }
+    ]
+   },
+   "weapons": [
+    {
+     "range": 330,
+     "cd": 6.5,
+     "air": true,
+     "aim": "strongest",
+     "unlock": 100,
+     "behaviors": [
+      {
+       "type": "projectile",
+       "motion": "homing",
+       "dmg": 35.89,
+       "count": 4,
+       "speed": 600,
+       "splash": 48,
+       "dtype": "magic",
+       "proj": "holy"
+      }
+     ]
+    }
+   ],
+   "skills": [
+    {
+     "name": "warcry",
+     "cd": 14.25,
+     "r": 320,
+     "val": 0.35,
+     "t": 6.0
+    },
+    {
+     "name": "rootwave",
+     "cd": 12.75,
+     "length": 440,
+     "dmg": 165,
+     "stun": 0.8,
+     "w": 65
+    }
+   ],
+   "draw": {
+    "outline": "#261004",
+    "outline_w": 0.055,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 3.1,
+      "h": 0.4,
+      "color": "d",
+      "alpha": 170
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.45,
+        0.15
+       ],
+       [
+        -1.68,
+        -0.35
+       ],
+       [
+        -1.35,
+        0.45
+       ],
+       [
+        -0.35,
+        0.55
+       ]
+      ],
+      "color": "d"
+     },
+     {
+      "kind": "bar",
+      "x1": -0.25,
+      "y1": 0.32,
+      "x2": -0.45,
+      "y2": 0.9,
+      "w": 0.28,
+      "color": "d"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.35,
+      "y1": 0.32,
+      "x2": 0.52,
+      "y2": 0.9,
+      "w": 0.28,
+      "color": "d"
+     },
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.08,
+      "w": 1.85,
+      "h": 1.05,
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.75,
+        -0.25
+       ],
+       [
+        -0.35,
+        -1.05
+       ],
+       [
+        -0.05,
+        -0.35
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.25,
+        -0.35
+       ],
+       [
+        0.22,
+        -1.25
+       ],
+       [
+        0.45,
+        -0.35
+       ]
+      ],
+      "color": "a"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.35,
+        -0.25
+       ],
+       [
+        1.35,
+        -0.78
+       ],
+       [
+        1.45,
+        -0.22
+       ],
+       [
+        0.65,
+        0.15
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.65,
+        -0.05
+       ],
+       [
+        1.38,
+        -0.08
+       ],
+       [
+        1.22,
+        0.28
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": 0.98,
+      "y": -0.48,
+      "r": 0.12,
+      "color": "a"
+     }
+    ]
+   },
+   "desc": "破开亿万年金珀复苏的史前霸王龙皇，统御兽群永久提升周遭友军20%生命与伤害，沸腾松脂吐息与晶刺地裂粉碎防线。"
+  }
+ ],
+ "mythic": {
+  "name": "太古琥珀神木龙",
+  "hp": 7919.4,
+  "armor": 0.34,
+  "speed": 36,
+  "r": 40,
+  "berserk": true,
+  "regen": 32,
+  "thorns": 0.28,
+  "shield": 1104.3,
+  "aura": {
+   "kind": "devotion",
+   "r": 260,
+   "val": 0.15
+  },
+  "atk": {
+   "range": 32,
+   "cd": 1.35,
+   "air": false,
+   "aim": "nearest",
+   "behaviors": [
+    {
+     "type": "melee",
+     "dmg": 102.49,
+     "cleave_r": 105,
+     "cleave_pct": 0.65,
+     "siege": 1.6
+    }
+   ]
+  },
+  "atk2": {
+   "range": 310,
+   "cd": 1.6,
+   "air": true,
+   "aim": "strongest",
+   "behaviors": [
+    {
+     "type": "beam",
+     "dmg": 57.14,
+     "splash": 62,
+     "width": 24,
+     "dtype": "magic",
+     "proj": "holybeam",
+     "slow": [
+      0.35,
+      2.0
+     ]
+    }
+   ]
+  },
+  "skills": [
+   {
+    "name": "rootwave",
+    "cd": 11.2,
+    "length": 540,
+    "dmg": 230,
+    "stun": 1.0,
+    "w": 75
+   },
+   {
+    "name": "grove",
+    "cd": 9.1,
+    "r": 380,
+    "pct": 0.14
+   },
+   {
+    "name": "stomp",
+    "cd": 12.6,
+    "r": 210,
+    "dmg": 210,
+    "stun": 1.6
+   }
+  ],
+  "draw": {
+   "outline": "#261004",
+   "outline_w": 0.05,
+   "shapes": [
+    {
+     "kind": "ellipse",
+     "x": 0,
+     "y": 0.98,
+     "w": 4.2,
+     "h": 0.46,
+     "color": "d",
+     "alpha": 175
+    },
+    {
+     "kind": "bar",
+     "x1": -1.05,
+     "y1": 0.2,
+     "x2": -1.35,
+     "y2": 0.9,
+     "w": 0.36,
+     "color": "bark_d",
+     "mirror": true
+    },
+    {
+     "kind": "bar",
+     "x1": -0.35,
+     "y1": 0.25,
+     "x2": -0.45,
+     "y2": 0.92,
+     "w": 0.36,
+     "color": "bark",
+     "mirror": true
+    },
+    {
+     "kind": "ellipse",
+     "x": -0.15,
+     "y": 0.05,
+     "w": 2.95,
+     "h": 1.35,
+     "color": "bark"
+    },
+    {
+     "kind": "ellipse",
+     "x": -0.15,
+     "y": -0.05,
+     "w": 2.15,
+     "h": 0.98,
+     "color": "p"
+    },
+    {
+     "kind": "ellipse",
+     "x": -0.15,
+     "y": -0.1,
+     "w": 1.45,
+     "h": 0.65,
+     "color": "s"
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       -1.1,
+       -0.45
+      ],
+      [
+       -0.65,
+       -1.65
+      ],
+      [
+       -0.15,
+       -0.55
+      ]
+     ],
+     "color": "p"
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       -0.35,
+       -0.55
+      ],
+      [
+       0.25,
+       -1.85
+      ],
+      [
+       0.65,
+       -0.55
+      ]
+     ],
+     "color": "s"
+    },
+    {
+     "kind": "circle",
+     "x": 0.15,
+     "y": -1.15,
+     "r": 0.24,
+     "color": "a"
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       0.85,
+       -0.15
+      ],
+      [
+       2.15,
+       -0.85
+      ],
+      [
+       2.25,
+       -0.15
+      ],
+      [
+       1.15,
+       0.35
+      ]
+     ],
+     "color": "p"
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       1.25,
+       -0.25
+      ],
+      [
+       2.05,
+       -0.68
+      ],
+      [
+       1.95,
+       -0.15
+      ]
+     ],
+     "color": "s"
+    },
+    {
+     "kind": "circle",
+     "x": 1.65,
+     "y": -0.45,
+     "r": 0.15,
+     "color": "a"
+    }
+   ]
+  },
+  "desc": "古树与远古巨龙共生化石苏醒而成的太古神兽，兼具圣木生机与龙威践踏，琥珀射线与松脂穿刺横扫千军。"
+ },
+ "ults": [
+  {
+   "name": "琥珀纪大灭绝",
+   "cat": "清场",
+   "short": "大地崩裂出三道沸腾松脂峡谷掀飞敌军，滚烫琥珀岩浆持续灼烧并吞没整条战线。",
+   "template": "elf_starfall",
+   "default": true,
+   "power": 0.72,
+   "crisis_power": 1.0,
+   "overrides": {
+    "invuln": 4.5,
+    "range": 3300,
+    "stars": 120,
+    "star_dmg": 1500,
+    "star_r": 115,
+    "dur": 3.0,
+    "spear_dmg": 5000,
+    "spear_r": 210
+   },
+   "fx": {
+    "replace": true,
+    "colors": [
+     "#ff8f1f",
+     "#ffdf8a",
+     "#8c3d10"
+    ],
+    "shake": 14,
+    "duration": 7.0,
+    "zoom": 0.62,
+    "tint": {
+     "color": "#8a4a10",
+     "alpha": 90,
+     "t0": 0.25,
+     "t1": 2.4
+    },
+    "timeline": [
+     {
+      "t": 0.0,
+      "do": "flash",
+      "alpha": 160,
+      "life": 0.5,
+      "color": "b"
+     },
+     {
+      "t": 0.0,
+      "do": "ring",
+      "at": "core",
+      "r0": 80,
+      "r1": 900,
+      "life": 1.0,
+      "w": 22,
+      "color": "b"
+     },
+     {
+      "t": 0.15,
+      "do": "ring",
+      "at": "core",
+      "r0": 60,
+      "r1": 1500,
+      "life": 1.8,
+      "w": 10,
+      "color": "a"
+     },
+     {
+      "t": 0.2,
+      "do": "decal",
+      "at": "focus",
+      "r": 620,
+      "alpha": 170,
+      "life": 16,
+      "color": "a"
+     },
+     {
+      "t": 0.25,
+      "do": "burst",
+      "at": "core",
+      "n": 80,
+      "speed": 380,
+      "life": 1.6,
+      "size": 12,
+      "up": 160,
+      "color": "a"
+     },
+     {
+      "t": 0.35,
+      "do": "pillar",
+      "at": "focus",
+      "w": 420,
+      "h": 1100,
+      "life": 1.8,
+      "color": "b"
+     },
+     {
+      "t": 0.7,
+      "do": "debris",
+      "at": "focus",
+      "n": 60,
+      "speed": 320,
+      "size": 5,
+      "color": "c"
+     },
+     {
+      "t": 1.0,
+      "do": "smoke",
+      "at": "focus",
+      "n": 12,
+      "size": 40,
+      "life": 2.8,
+      "speed": 60,
+      "color": "c"
+     },
+     {
+      "t": 0.0,
+      "do": "sound",
+      "name": "drums",
+      "vol": 1.0
+     },
+     {
+      "t": 0.0,
+      "do": "shake",
+      "v": 14
+     }
+    ],
+    "strike": [
+     {
+      "do": "debris",
+      "n": 20,
+      "speed": 260,
+      "size": 4.5,
+      "color": "a"
+     },
+     {
+      "do": "ring",
+      "r": 190,
+      "life": 0.5,
+      "w": 8,
+      "color": "b"
+     },
+     {
+      "do": "pillar",
+      "w": 70,
+      "h": 620,
+      "life": 0.4,
+      "color": "b"
+     },
+     {
+      "do": "smoke",
+      "n": 4,
+      "size": 22,
+      "life": 1.4,
+      "color": "c"
+     }
+    ]
+   }
+  },
+  {
+   "name": "太古神木龙苏醒",
+   "cat": "召唤",
+   "short": "亿万年琥珀矿脉拔地而起，纏住全场入侵者，太古琥珀神木龙破封降世碾向敌阵。",
+   "template": "elf_tree",
+   "power": 0.55,
+   "crisis_power": 1.0,
+   "overrides": {
+    "invuln": 4.5,
+    "root_r": 1000,
+    "root_t": 2.0,
+    "root_dmg": 180,
+    "land_dmg": 320,
+    "land_r": 270
+   }
+  },
+  {
+   "name": "万古琥珀封冻",
+   "cat": "控制",
+   "short": "金色凝脂风暴席卷战场，将所有敌人封入琥珀晶块4.2秒，晶块碎裂时造成巨额重创并召唤始祖猛犸助战。",
+   "template": "undead_frost",
+   "power": 0.55,
+   "crisis_power": 1.0,
+   "overrides": {
+    "freeze": 4.2,
+    "frozen_mult": 1.55,
+    "shatter": 320,
+    "shatter_pct": 0.25,
+    "shatter_cap": 1050,
+    "slow": 0.5,
+    "slow_t": 4.5,
+    "absorb": 3200,
+    "wyrms": 2,
+    "as_buff": 0.35,
+    "buff_t": 14.0
+   }
+  }
+ ]
+}

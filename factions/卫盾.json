@@ -1,0 +1,3468 @@
+{
+ "format": "towerwar-faction",
+ "version": 1,
+ "id": "ward",
+ "name": "卫盾",
+ "short": "卫盾",
+ "motto": "盾在，阵线就在。",
+ "desc": "用护盾、钢铁与重铸协议守住核心。成长会强化全军并逐步解锁车载武器；传奇炮台部署在前线与基地之间。",
+ "color": [
+  88,
+  108,
+  62
+ ],
+ "color2": [
+  214,
+  224,
+  178
+ ],
+ "accent": [
+  255,
+  174,
+  64
+ ],
+ "dark": [
+  30,
+  36,
+  24
+ ],
+ "emblem": "mech",
+ "passive": {
+  "name": "卫盾协议",
+  "desc": "为平衡放缓成长：每 4 费使阵营成长 +1%。1级兵 +0.3 生命，2级兵 +0.3 生命 +0.6 护盾，3级兵 +0.6 生命，4级兵 +1.2 生命；每 40 费（10 成长点）触发一次阵营 buff，让所有单位立即施放一次技能。",
+  "traits": {
+   "shield": 0.0
+  }
+ },
+ "spell": {
+  "name": "重铸协议",
+  "desc": "拆除最密集敌群中总权重不超过 6 的敌方单位，并在原位置重铸为我方同兵种（永久）。普通约 6 个，精英 2 个；重装与传奇不参与重铸。",
+  "template": "convert",
+  "params": {
+   "n": 0,
+   "search_r": 240,
+   "r": 300,
+   "hp_pct": 0.6,
+   "max_tier": 2,
+   "air": 1,
+   "total_cap": 0,
+   "budget": 6
+  },
+  "switch": {
+   "on": "ult",
+   "to": {
+    "name": "要塞炮击",
+    "desc": "任意大招发动后，法术位切换为炮台齐射：向最密集敌群打出三发重弹。",
+    "template": "turret",
+    "params": {
+     "shells": 3,
+     "search_r": 260,
+     "r": 180,
+     "dmg": 150,
+     "splash": 85,
+     "flight": 0.45,
+     "stun": 0.5
+    }
+   }
+  }
+ },
+ "progression": {
+  "name": "卫盾成长",
+  "points_per_cost": 1.0,
+  "pct_per_point": 0.25,
+  "initial_pct": 0.0,
+  "trigger_every": 10.0,
+  "cast_all": true,
+  "hp_per_pct": {
+   "1": 0.3,
+   "2": 0.3,
+   "3": 0.6,
+   "4": 1.2
+  },
+  "shield_per_pct": {
+   "2": 0.6
+  }
+ },
+ "tower": {
+  "base": "tesla",
+  "name": "盾构塔",
+  "attack": {
+   "range": 270,
+   "cd": 2.6,
+   "air": true,
+   "aim": "nearest",
+   "behaviors": [
+    {
+     "type": "projectile",
+     "motion": "homing",
+     "dmg": 70,
+     "splash": 45,
+     "max_targets": 4,
+     "splash_falloff": 1.0,
+     "speed": 620,
+     "proj": "holy"
+    },
+    {
+     "type": "hitscan",
+     "dmg": 10,
+     "count": 2,
+     "proj": "bullet"
+    }
+   ]
+  },
+  "draw": {
+   "guard": {
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0,
+      "w": 180,
+      "h": 34,
+      "color": "d",
+      "alpha": 160
+     },
+     {
+      "kind": "rect",
+      "x": -82,
+      "y": -26,
+      "w": 164,
+      "h": 26,
+      "rad": 6,
+      "color": "d"
+     },
+     {
+      "kind": "rect",
+      "x": -64,
+      "y": -58,
+      "w": 128,
+      "h": 34,
+      "rad": 6,
+      "color": "steel_d"
+     },
+     {
+      "kind": "rect",
+      "x": -48,
+      "y": -118,
+      "w": 96,
+      "h": 62,
+      "rad": 8,
+      "color": "p"
+     },
+     {
+      "kind": "rect",
+      "x": 0,
+      "y": -118,
+      "w": 48,
+      "h": 62,
+      "rad": 6,
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -48,
+        -118
+       ],
+       [
+        48,
+        -118
+       ],
+       [
+        34,
+        -156
+       ],
+       [
+        -34,
+        -156
+       ]
+      ],
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": -42,
+      "y": -160,
+      "w": 84,
+      "h": 12,
+      "rad": 3,
+      "color": "steel_d"
+     },
+     {
+      "kind": "rect",
+      "x": -28,
+      "y": -210,
+      "w": 56,
+      "h": 50,
+      "rad": 8,
+      "color": "s"
+     },
+     {
+      "kind": "bar",
+      "x1": 12,
+      "y1": -190,
+      "x2": 118,
+      "y2": -196,
+      "w": 13,
+      "color": "steel_d"
+     },
+     {
+      "kind": "rect",
+      "x": 104,
+      "y": -204,
+      "w": 22,
+      "h": 16,
+      "rad": 3,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": -18,
+      "y": -182,
+      "r": 8,
+      "color": "a"
+     },
+     {
+      "kind": "line",
+      "x1": -44,
+      "y1": -160,
+      "x2": -58,
+      "y2": -246,
+      "w": 3,
+      "color": "steel_d"
+     },
+     {
+      "kind": "arc",
+      "x": -58,
+      "y": -252,
+      "rx": 28,
+      "ry": 10,
+      "a0": 200,
+      "a1": 340,
+      "w": 4,
+      "color": "a"
+     },
+     {
+      "kind": "rect",
+      "x": -74,
+      "y": -8,
+      "w": 18,
+      "h": 10,
+      "rad": 3,
+      "color": "steel_l",
+      "mirror": true
+     }
+    ]
+   },
+   "core": {
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0,
+      "w": 270,
+      "h": 46,
+      "color": "d",
+      "alpha": 175
+     },
+     {
+      "kind": "rect",
+      "x": -112,
+      "y": -30,
+      "w": 224,
+      "h": 30,
+      "color": "d",
+      "rad": 7
+     },
+     {
+      "kind": "rect",
+      "x": -90,
+      "y": -66,
+      "w": 180,
+      "h": 38,
+      "color": "steel_d",
+      "rad": 6
+     },
+     {
+      "kind": "rect",
+      "x": -68,
+      "y": -152,
+      "w": 136,
+      "h": 88,
+      "color": "p",
+      "rad": 8
+     },
+     {
+      "kind": "rect",
+      "x": 0,
+      "y": -152,
+      "w": 68,
+      "h": 88,
+      "color": "s",
+      "rad": 6
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -68,
+        -152
+       ],
+       [
+        68,
+        -152
+       ],
+       [
+        50,
+        -198
+       ],
+       [
+        -50,
+        -198
+       ]
+      ],
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": -78,
+      "y": -208,
+      "w": 156,
+      "h": 14,
+      "color": "steel_d",
+      "rad": 3
+     },
+     {
+      "kind": "rect",
+      "x": -70,
+      "y": -320,
+      "w": 140,
+      "h": 110,
+      "color": "s",
+      "rad": 10
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -70,
+        -320
+       ],
+       [
+        70,
+        -320
+       ],
+       [
+        50,
+        -360
+       ],
+       [
+        -50,
+        -360
+       ]
+      ],
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": -80,
+      "y": -330,
+      "w": 160,
+      "h": 12,
+      "color": "steel_d",
+      "rad": 3
+     },
+     {
+      "kind": "rect",
+      "x": -100,
+      "y": -315,
+      "w": 28,
+      "h": 58,
+      "color": "steel_d",
+      "rad": 4,
+      "mirror": true
+     },
+     {
+      "kind": "circle",
+      "x": -86,
+      "y": -286,
+      "r": 10,
+      "color": "a",
+      "mirror": true
+     },
+     {
+      "kind": "circle",
+      "x": -20,
+      "y": -340,
+      "r": 12,
+      "color": "a"
+     },
+     {
+      "kind": "line",
+      "x1": 0,
+      "y1": -360,
+      "x2": 0,
+      "y2": -430,
+      "w": 4,
+      "color": "steel_d"
+     },
+     {
+      "kind": "arc",
+      "x": 0,
+      "y": -438,
+      "rx": 46,
+      "ry": 16,
+      "a0": 200,
+      "a1": 340,
+      "w": 5,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 0,
+      "y": -434,
+      "r": 7,
+      "color": "a"
+     },
+     {
+      "kind": "rect",
+      "x": -112,
+      "y": -218,
+      "w": 36,
+      "h": 76,
+      "color": "steel_d",
+      "rad": 4,
+      "mirror": true
+     },
+     {
+      "kind": "line",
+      "x1": -104,
+      "y1": -204,
+      "x2": -86,
+      "y2": -208,
+      "w": 4,
+      "color": "a",
+      "mirror": true
+     },
+     {
+      "kind": "star",
+      "x": 0,
+      "y": -250,
+      "r": 14,
+      "color": "a",
+      "points": 5,
+      "inner": 0.42
+     },
+     {
+      "kind": "bar",
+      "x1": 40,
+      "y1": -300,
+      "x2": 300,
+      "y2": -302,
+      "w": 18,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 45,
+      "y1": -298,
+      "x2": 295,
+      "y2": -300,
+      "w": 6,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 292,
+      "y": -310,
+      "w": 26,
+      "h": 18,
+      "color": "dark",
+      "rad": 2
+     },
+     {
+      "kind": "bar",
+      "x1": 40,
+      "y1": -270,
+      "x2": 300,
+      "y2": -272,
+      "w": 18,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 45,
+      "y1": -268,
+      "x2": 295,
+      "y2": -270,
+      "w": 6,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 292,
+      "y": -280,
+      "w": 26,
+      "h": 18,
+      "color": "dark",
+      "rad": 2
+     },
+     {
+      "kind": "bar",
+      "x1": 40,
+      "y1": -240,
+      "x2": 300,
+      "y2": -242,
+      "w": 18,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 45,
+      "y1": -238,
+      "x2": 295,
+      "y2": -240,
+      "w": 6,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 292,
+      "y": -250,
+      "w": 26,
+      "h": 18,
+      "color": "dark",
+      "rad": 2
+     }
+    ]
+   }
+  }
+ },
+ "units": [
+  {
+   "role": "m1",
+   "name": "盾兵",
+   "hp": 161.5,
+   "armor": 0.3,
+   "speed": 48,
+   "r": 12,
+   "squad": 1,
+   "cost": 1,
+   "mech": false,
+   "prefer": "struct",
+   "atk": {
+    "range": 20,
+    "cd": 1.6,
+    "air": false,
+    "aim": "nearest",
+    "behaviors": [
+     {
+      "type": "melee",
+      "dmg": 34.12,
+      "cleave_r": 32,
+      "cleave_pct": 0.5
+     }
+    ]
+   },
+   "shield": 71.2,
+   "shield_regen": true,
+   "thorns": 0.2,
+   "abilities": [
+    {
+     "name": "盾击",
+     "cd": 9.0,
+     "target": "enemy",
+     "range": 62,
+     "behaviors": [
+      {
+       "type": "melee",
+       "dmg": 60.45,
+       "stun": 1.0,
+       "knock": 90
+      }
+     ]
+    }
+   ],
+   "draw": {
+    "outline": "#0d1118",
+    "outline_w": 0.055,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 1.85,
+      "h": 0.3,
+      "color": "d",
+      "alpha": 150
+     },
+     {
+      "kind": "rect",
+      "x": -0.3,
+      "y": 0.02,
+      "w": 0.6,
+      "h": 0.3,
+      "color": "steel_d",
+      "rad": 0.06
+     },
+     {
+      "kind": "rect",
+      "x": -0.45,
+      "y": 0.3,
+      "w": 0.32,
+      "h": 0.58,
+      "color": "steel_d",
+      "rad": 0.08,
+      "mirror": true
+     },
+     {
+      "kind": "rect",
+      "x": -0.49,
+      "y": 0.8,
+      "w": 0.4,
+      "h": 0.2,
+      "color": "dark",
+      "rad": 0.05,
+      "mirror": true
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.58,
+        0.32
+       ],
+       [
+        -0.46,
+        -0.55
+       ],
+       [
+        0.46,
+        -0.55
+       ],
+       [
+        0.58,
+        0.32
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.45,
+        -0.08
+       ],
+       [
+        -0.32,
+        -0.5
+       ],
+       [
+        0.32,
+        -0.5
+       ],
+       [
+        0.45,
+        -0.08
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "rect",
+      "x": -0.52,
+      "y": 0.12,
+      "w": 1.04,
+      "h": 0.15,
+      "color": "dark",
+      "rad": 0.04
+     },
+     {
+      "kind": "circle",
+      "x": -0.62,
+      "y": -0.38,
+      "r": 0.24,
+      "color": "steel_d",
+      "mirror": true
+     },
+     {
+      "kind": "bar",
+      "x1": -0.58,
+      "y1": -0.38,
+      "x2": -0.78,
+      "y2": 0.07,
+      "w": 0.15,
+      "color": "p"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.58,
+      "y1": -0.38,
+      "x2": 0.78,
+      "y2": 0.07,
+      "w": 0.15,
+      "color": "p"
+     },
+     {
+      "kind": "circle",
+      "x": -0.8,
+      "y": 0.08,
+      "r": 0.12,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 0.82,
+      "y": 0.08,
+      "r": 0.12,
+      "color": "steel_l"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.55,
+        -0.85
+       ],
+       [
+        1.18,
+        -0.78
+       ],
+       [
+        1.26,
+        0.35
+       ],
+       [
+        0.88,
+        0.78
+       ],
+       [
+        0.5,
+        0.35
+       ]
+      ],
+      "color": "steel_d"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.64,
+        -0.72
+       ],
+       [
+        1.08,
+        -0.66
+       ],
+       [
+        1.14,
+        0.28
+       ],
+       [
+        0.88,
+        0.6
+       ],
+       [
+        0.6,
+        0.28
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "circle",
+      "x": 0.88,
+      "y": -0.05,
+      "r": 0.14,
+      "color": "a"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.88,
+      "y1": -0.78,
+      "x2": 0.88,
+      "y2": -0.98,
+      "w": 0.1,
+      "color": "steel_l"
+     },
+     {
+      "kind": "shade",
+      "x": 0,
+      "y": -0.82,
+      "r": 0.32,
+      "color": "s"
+     },
+     {
+      "kind": "line",
+      "x1": -0.22,
+      "y1": -0.86,
+      "x2": 0.22,
+      "y2": -0.86,
+      "w": 0.08,
+      "color": "a"
+     },
+     {
+      "kind": "bar",
+      "x1": 0,
+      "y1": -1.12,
+      "x2": 0,
+      "y2": -1.32,
+      "w": 0.08,
+      "color": "a"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.1,
+        -1.05
+       ],
+       [
+        0.1,
+        -1.05
+       ],
+       [
+        0.06,
+        -1.28
+       ],
+       [
+        -0.06,
+        -1.28
+       ]
+      ],
+      "color": "a"
+     }
+    ]
+   },
+   "desc": "举盾顶在最前面的机仆步兵。盾击能短暂打晕并击退敌人。",
+   "weight": 1.0
+  },
+  {
+   "role": "r1",
+   "name": "攻击型机仆",
+   "hp": 95.0,
+   "armor": 0.05,
+   "speed": 52,
+   "r": 8,
+   "squad": 1,
+   "cost": 1,
+   "mech": true,
+   "prefer": "struct",
+   "atk": {
+    "range": 230,
+    "cd": 2.0,
+    "air": true,
+    "aim": "nearest",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "linear",
+      "dmg": 39.0,
+      "speed": 900,
+      "proj": "bullet"
+     }
+    ]
+   },
+   "abilities": [
+    {
+     "name": "强化弹",
+     "cd": 9.0,
+     "target": "enemy",
+     "range": 280,
+     "behaviors": [
+      {
+       "type": "projectile",
+       "motion": "linear",
+       "dmg": 109.2,
+       "speed": 900,
+       "proj": "bullet"
+      }
+     ]
+    }
+   ],
+   "draw": {
+    "outline": "#0d1118",
+    "outline_w": 0.055,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 1.55,
+      "h": 0.26,
+      "color": "d",
+      "alpha": 150
+     },
+     {
+      "kind": "bar",
+      "x1": -0.18,
+      "y1": 0.35,
+      "x2": -0.24,
+      "y2": 0.86,
+      "w": 0.14,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.18,
+      "y1": 0.35,
+      "x2": 0.24,
+      "y2": 0.86,
+      "w": 0.14,
+      "color": "steel_d"
+     },
+     {
+      "kind": "rect",
+      "x": -0.32,
+      "y": 0.82,
+      "w": 0.22,
+      "h": 0.14,
+      "color": "dark",
+      "rad": 0.03
+     },
+     {
+      "kind": "rect",
+      "x": 0.1,
+      "y": 0.82,
+      "w": 0.22,
+      "h": 0.14,
+      "color": "dark",
+      "rad": 0.03
+     },
+     {
+      "kind": "rect",
+      "x": -0.28,
+      "y": 0.24,
+      "w": 0.56,
+      "h": 0.18,
+      "color": "steel_d",
+      "rad": 0.05
+     },
+     {
+      "kind": "rect",
+      "x": -0.38,
+      "y": -0.52,
+      "w": 0.76,
+      "h": 0.8,
+      "color": "p",
+      "rad": 0.12
+     },
+     {
+      "kind": "rect",
+      "x": -0.3,
+      "y": -0.45,
+      "w": 0.6,
+      "h": 0.52,
+      "color": "s",
+      "rad": 0.08
+     },
+     {
+      "kind": "circle",
+      "x": 0.0,
+      "y": -0.18,
+      "r": 0.1,
+      "color": "a"
+     },
+     {
+      "kind": "shade",
+      "x": 0,
+      "y": -0.74,
+      "r": 0.26,
+      "color": "steel_l"
+     },
+     {
+      "kind": "line",
+      "x1": -0.14,
+      "y1": -0.76,
+      "x2": 0.14,
+      "y2": -0.76,
+      "w": 0.06,
+      "color": "a"
+     },
+     {
+      "kind": "line",
+      "x1": 0.16,
+      "y1": -0.94,
+      "x2": 0.24,
+      "y2": -1.22,
+      "w": 0.03,
+      "color": "steel_d"
+     },
+     {
+      "kind": "circle",
+      "x": 0.24,
+      "y": -1.24,
+      "r": 0.05,
+      "color": "a"
+     },
+     {
+      "kind": "rect",
+      "x": -0.48,
+      "y": -0.4,
+      "w": 0.18,
+      "h": 0.55,
+      "color": "steel_d",
+      "rad": 0.04
+     },
+     {
+      "kind": "bar",
+      "x1": -0.38,
+      "y1": -0.3,
+      "x2": -0.52,
+      "y2": 0.06,
+      "w": 0.13,
+      "color": "p"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.38,
+      "y1": -0.3,
+      "x2": 0.52,
+      "y2": -0.08,
+      "w": 0.13,
+      "color": "p"
+     },
+     {
+      "kind": "circle",
+      "x": -0.4,
+      "y": -0.36,
+      "r": 0.16,
+      "color": "steel_d"
+     },
+     {
+      "kind": "circle",
+      "x": 0.4,
+      "y": -0.36,
+      "r": 0.16,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.32,
+      "y1": -0.18,
+      "x2": 1.35,
+      "y2": -0.24,
+      "w": 0.11,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 1.3,
+      "y1": -0.24,
+      "x2": 1.62,
+      "y2": -0.26,
+      "w": 0.07,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 1.54,
+      "y": -0.31,
+      "w": 0.14,
+      "h": 0.1,
+      "color": "dark",
+      "rad": 0.02
+     },
+     {
+      "kind": "rect",
+      "x": 0.42,
+      "y": -0.1,
+      "w": 0.16,
+      "h": 0.22,
+      "color": "steel_d",
+      "rad": 0.03
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.18,
+        -0.12
+       ],
+       [
+        0.35,
+        -0.12
+       ],
+       [
+        0.28,
+        0.1
+       ],
+       [
+        0.15,
+        0.08
+       ]
+      ],
+      "color": "steel"
+     }
+    ]
+   },
+   "desc": "廉价的远程机仆，平射弹道稳定；每隔一段时间打出一发高伤强化弹。",
+   "weight": 1.0
+  },
+  {
+   "role": "t2a",
+   "name": "攻击型小车",
+   "hp": 256.5,
+   "armor": 0.2,
+   "speed": 74,
+   "r": 14,
+   "squad": 1,
+   "cost": 2,
+   "mech": true,
+   "prefer": "struct",
+   "atk": {
+    "range": 240,
+    "cd": 0.65,
+    "air": true,
+    "aim": "nearest",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "linear",
+      "dmg": 21.45,
+      "speed": 950,
+      "proj": "bullet"
+     }
+    ]
+   },
+   "shield": 71.2,
+   "thorns": 0.1,
+   "abilities": [
+    {
+     "name": "突击机动",
+     "cd": 14.0,
+     "target": "self",
+     "behaviors": [
+      {
+       "type": "buff",
+       "at": "self",
+       "as": 0.6,
+       "ms": 0.4,
+       "t": 5.0
+      }
+     ]
+    }
+   ],
+   "draw": {
+    "outline": "#0d1118",
+    "outline_w": 0.055,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 2.75,
+      "h": 0.3,
+      "color": "d",
+      "alpha": 150
+     },
+     {
+      "kind": "circle",
+      "x": -0.86,
+      "y": 0.66,
+      "r": 0.36,
+      "color": "steel_d"
+     },
+     {
+      "kind": "circle",
+      "x": 0.86,
+      "y": 0.66,
+      "r": 0.36,
+      "color": "steel_d"
+     },
+     {
+      "kind": "circle",
+      "x": -0.86,
+      "y": 0.66,
+      "r": 0.24,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": 0.86,
+      "y": 0.66,
+      "r": 0.24,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": -0.86,
+      "y": 0.66,
+      "r": 0.1,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": 0.86,
+      "y": 0.66,
+      "r": 0.1,
+      "color": "dark"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.38,
+        0.3
+       ],
+       [
+        1.38,
+        0.3
+       ],
+       [
+        1.18,
+        0.64
+       ],
+       [
+        -1.18,
+        0.64
+       ]
+      ],
+      "color": "d"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.3,
+        0.18
+       ],
+       [
+        1.3,
+        0.18
+       ],
+       [
+        1.05,
+        -0.36
+       ],
+       [
+        -1.05,
+        -0.36
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.1,
+        0.12
+       ],
+       [
+        1.1,
+        0.12
+       ],
+       [
+        0.95,
+        -0.25
+       ],
+       [
+        -0.95,
+        -0.25
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.45,
+        -0.36
+       ],
+       [
+        1.3,
+        -0.36
+       ],
+       [
+        1.15,
+        0.05
+       ],
+       [
+        0.45,
+        0.05
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.15,
+        -0.36
+       ],
+       [
+        0.35,
+        -0.36
+       ],
+       [
+        0.25,
+        -0.75
+       ],
+       [
+        -0.35,
+        -0.75
+       ]
+      ],
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 0.35,
+      "y": -0.68,
+      "r": 0.34,
+      "color": "steel_d"
+     },
+     {
+      "kind": "circle",
+      "x": 0.35,
+      "y": -0.68,
+      "r": 0.22,
+      "color": "s"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.55,
+      "y1": -0.68,
+      "x2": 1.55,
+      "y2": -0.72,
+      "w": 0.1,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 1.48,
+      "y": -0.8,
+      "w": 0.16,
+      "h": 0.16,
+      "color": "dark",
+      "rad": 0.02
+     },
+     {
+      "kind": "bar",
+      "x1": -1.28,
+      "y1": -0.55,
+      "x2": -0.98,
+      "y2": -0.55,
+      "w": 0.1,
+      "color": "steel_d"
+     },
+     {
+      "kind": "circle",
+      "x": 1.2,
+      "y": -0.12,
+      "r": 0.07,
+      "color": "a"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.05,
+        -0.05
+       ],
+       [
+        -0.3,
+        -0.05
+       ],
+       [
+        -0.2,
+        -0.2
+       ],
+       [
+        -0.95,
+        -0.2
+       ]
+      ],
+      "color": "a"
+     },
+     {
+      "kind": "line",
+      "x1": -0.9,
+      "y1": -0.36,
+      "x2": -1.05,
+      "y2": -0.9,
+      "w": 0.03,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": -1.28,
+      "y1": -0.28,
+      "x2": -1.42,
+      "y2": -0.28,
+      "w": 0.08,
+      "color": "steel_d"
+     }
+    ]
+   },
+   "desc": "高攻速、高移速的轻型攻击车；本体脆、单发伤害低，靠机动和射速压制。",
+   "weight": 3.0
+  },
+  {
+   "role": "t2b",
+   "name": "自行榴弹炮",
+   "hp": 180.5,
+   "armor": 0.1,
+   "speed": 32,
+   "r": 15,
+   "squad": 1,
+   "cost": 2,
+   "mech": true,
+   "prefer": "struct",
+   "atk": {
+    "range": 330,
+    "cd": 4.8,
+    "air": false,
+    "aim": "densest",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "ballistic",
+      "dmg": 121.88,
+      "splash": 30,
+      "max_targets": 4,
+      "splash_falloff": 1.0,
+      "flight": 1.0,
+      "proj": "shell",
+      "slow": [
+       0.3,
+       1.5
+      ]
+     }
+    ]
+   },
+   "shield": 39.9,
+   "abilities": [
+    {
+     "name": "急速装填",
+     "cd": 18.0,
+     "target": "self",
+     "behaviors": [
+      {
+       "type": "buff",
+       "at": "self",
+       "as": 0.8,
+       "t": 6.0
+      }
+     ]
+    }
+   ],
+   "draw": {
+    "outline": "#0d1118",
+    "outline_w": 0.055,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 3.0,
+      "h": 0.32,
+      "color": "d",
+      "alpha": 150
+     },
+     {
+      "kind": "rect",
+      "x": -1.45,
+      "y": 0.4,
+      "w": 2.9,
+      "h": 0.5,
+      "color": "steel_d",
+      "rad": 0.18
+     },
+     {
+      "kind": "rect",
+      "x": -1.28,
+      "y": 0.48,
+      "w": 2.56,
+      "h": 0.32,
+      "color": "dark",
+      "rad": 0.12
+     },
+     {
+      "kind": "circle",
+      "x": -1.05,
+      "y": 0.66,
+      "r": 0.2,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": -0.55,
+      "y": 0.66,
+      "r": 0.2,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": 0.0,
+      "y": 0.66,
+      "r": 0.2,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": 0.55,
+      "y": 0.66,
+      "r": 0.2,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": 1.05,
+      "y": 0.66,
+      "r": 0.2,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": -1.05,
+      "y": 0.66,
+      "r": 0.08,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": -0.55,
+      "y": 0.66,
+      "r": 0.08,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": 0.0,
+      "y": 0.66,
+      "r": 0.08,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": 0.55,
+      "y": 0.66,
+      "r": 0.08,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": 1.05,
+      "y": 0.66,
+      "r": 0.08,
+      "color": "dark"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.35,
+        0.38
+       ],
+       [
+        1.35,
+        0.38
+       ],
+       [
+        1.15,
+        -0.35
+       ],
+       [
+        -1.15,
+        -0.35
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.15,
+        0.25
+       ],
+       [
+        1.15,
+        0.25
+       ],
+       [
+        1.0,
+        -0.25
+       ],
+       [
+        -1.0,
+        -0.25
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "rect",
+      "x": 0.45,
+      "y": -0.52,
+      "w": 0.75,
+      "h": 0.55,
+      "color": "s",
+      "rad": 0.1
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.52,
+        -0.52
+       ],
+       [
+        1.1,
+        -0.52
+       ],
+       [
+        0.95,
+        -0.85
+       ],
+       [
+        0.55,
+        -0.85
+       ]
+      ],
+      "color": "steel_l"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.55,
+        -0.35
+       ],
+       [
+        0.35,
+        -0.35
+       ],
+       [
+        0.25,
+        -0.9
+       ],
+       [
+        -0.45,
+        -0.9
+       ]
+      ],
+      "color": "pd"
+     },
+     {
+      "kind": "bar",
+      "x1": -0.05,
+      "y1": -0.62,
+      "x2": 1.9,
+      "y2": -1.3,
+      "w": 0.16,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": -0.02,
+      "y1": -0.64,
+      "x2": 1.82,
+      "y2": -1.28,
+      "w": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 1.78,
+      "y": -1.42,
+      "w": 0.26,
+      "h": 0.24,
+      "color": "steel_l",
+      "rad": 0.03
+     },
+     {
+      "kind": "bar",
+      "x1": -0.35,
+      "y1": -0.65,
+      "x2": 0.1,
+      "y2": -0.75,
+      "w": 0.2,
+      "color": "steel_d"
+     },
+     {
+      "kind": "circle",
+      "x": -0.15,
+      "y": -0.55,
+      "r": 0.16,
+      "color": "steel_l"
+     },
+     {
+      "kind": "line",
+      "x1": -0.9,
+      "y1": -0.35,
+      "x2": -1.08,
+      "y2": -1.0,
+      "w": 0.03,
+      "color": "steel_d"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.1,
+        -0.12
+       ],
+       [
+        -0.2,
+        -0.12
+       ],
+       [
+        -0.25,
+        -0.26
+       ],
+       [
+        -1.05,
+        -0.26
+       ]
+      ],
+      "color": "a"
+     }
+    ]
+   },
+   "desc": "射程远、单发高的自行榴弹炮；本体很脆且装填慢，需要盾兵和炮台保护。",
+   "weight": 3.0
+  },
+  {
+   "role": "t3",
+   "name": "攻击车",
+   "hp": 494.0,
+   "armor": 0.35,
+   "speed": 38,
+   "r": 18,
+   "squad": 1,
+   "cost": 5,
+   "mech": true,
+   "prefer": "struct",
+   "atk": {
+    "range": 300,
+    "cd": 4.5,
+    "air": false,
+    "aim": "densest",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "homing",
+      "dmg": 175.5,
+      "splash": 45,
+      "max_targets": 4,
+      "splash_falloff": 1.0,
+      "speed": 620,
+      "proj": "shell"
+     }
+    ]
+   },
+   "atk2": {
+    "range": 240,
+    "cd": 6.0,
+    "air": true,
+    "aim": "nearest",
+    "unlock": 50,
+    "behaviors": [
+     {
+      "type": "hitscan",
+      "dmg": 11.7,
+      "count": 5,
+      "proj": "bullet"
+     }
+    ]
+   },
+   "weapons": [
+    {
+     "range": 320,
+     "cd": 4.5,
+     "air": false,
+     "aim": "densest",
+     "unlock": 150,
+     "behaviors": [
+      {
+       "type": "projectile",
+       "motion": "ballistic",
+       "dmg": 109.2,
+       "splash": 70,
+       "dtype": "magic",
+       "max_targets": 5,
+       "splash_falloff": 1.0,
+       "flight": 0.8,
+       "proj": "shell"
+      }
+     ]
+    }
+   ],
+   "abilities": [
+    {
+     "name": "火力过载",
+     "cd": 18.0,
+     "target": "self",
+     "behaviors": [
+      {
+       "type": "buff",
+       "at": "self",
+       "as": 0.667,
+       "t": 12.0
+      }
+     ]
+    }
+   ],
+   "shield": 128.2,
+   "thorns": 0.2,
+   "draw": {
+    "outline": "#0d1118",
+    "outline_w": 0.055,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 3.7,
+      "h": 0.38,
+      "color": "d",
+      "alpha": 150
+     },
+     {
+      "kind": "rect",
+      "x": -1.8,
+      "y": 0.38,
+      "w": 3.6,
+      "h": 0.56,
+      "color": "steel_d",
+      "rad": 0.2
+     },
+     {
+      "kind": "rect",
+      "x": -1.62,
+      "y": 0.46,
+      "w": 3.24,
+      "h": 0.36,
+      "color": "dark",
+      "rad": 0.14
+     },
+     {
+      "kind": "circle",
+      "x": -1.35,
+      "y": 0.68,
+      "r": 0.22,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": -0.85,
+      "y": 0.68,
+      "r": 0.22,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": -0.35,
+      "y": 0.68,
+      "r": 0.22,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": 0.15,
+      "y": 0.68,
+      "r": 0.22,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": 0.65,
+      "y": 0.68,
+      "r": 0.22,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": 1.15,
+      "y": 0.68,
+      "r": 0.22,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": 1.55,
+      "y": 0.68,
+      "r": 0.22,
+      "color": "steel"
+     },
+     {
+      "kind": "circle",
+      "x": -1.35,
+      "y": 0.68,
+      "r": 0.09,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": -0.85,
+      "y": 0.68,
+      "r": 0.09,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": -0.35,
+      "y": 0.68,
+      "r": 0.09,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": 0.15,
+      "y": 0.68,
+      "r": 0.09,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": 0.65,
+      "y": 0.68,
+      "r": 0.09,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": 1.15,
+      "y": 0.68,
+      "r": 0.09,
+      "color": "dark"
+     },
+     {
+      "kind": "circle",
+      "x": 1.55,
+      "y": 0.68,
+      "r": 0.09,
+      "color": "dark"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.7,
+        0.38
+       ],
+       [
+        1.7,
+        0.38
+       ],
+       [
+        1.45,
+        -0.3
+       ],
+       [
+        -1.45,
+        -0.3
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.35,
+        0.25
+       ],
+       [
+        1.35,
+        0.25
+       ],
+       [
+        1.2,
+        -0.22
+       ],
+       [
+        -1.2,
+        -0.22
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        1.1,
+        -0.3
+       ],
+       [
+        1.7,
+        0.38
+       ],
+       [
+        1.55,
+        0.38
+       ],
+       [
+        1.2,
+        -0.3
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "rect",
+      "x": -1.7,
+      "y": -0.05,
+      "w": 0.22,
+      "h": 0.38,
+      "color": "steel_d",
+      "rad": 0.04,
+      "mirror": true
+     },
+     {
+      "kind": "rect",
+      "x": -0.62,
+      "y": -1.05,
+      "w": 1.24,
+      "h": 0.72,
+      "color": "s",
+      "rad": 0.14
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -0.62,
+        -1.05
+       ],
+       [
+        0.62,
+        -1.05
+       ],
+       [
+        0.45,
+        -1.25
+       ],
+       [
+        -0.45,
+        -1.25
+       ]
+      ],
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 0.45,
+      "y": -0.92,
+      "w": 0.35,
+      "h": 0.42,
+      "color": "steel_d",
+      "rad": 0.08
+     },
+     {
+      "kind": "bar",
+      "x1": 0.6,
+      "y1": -0.75,
+      "x2": 2.55,
+      "y2": -0.78,
+      "w": 0.16,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.65,
+      "y1": -0.72,
+      "x2": 2.5,
+      "y2": -0.75,
+      "w": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 2.48,
+      "y": -0.88,
+      "w": 0.24,
+      "h": 0.26,
+      "color": "dark",
+      "rad": 0.03
+     },
+     {
+      "kind": "circle",
+      "x": -0.3,
+      "y": -1.18,
+      "r": 0.16,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": -0.2,
+      "y1": -1.2,
+      "x2": 0.55,
+      "y2": -1.28,
+      "w": 0.08,
+      "color": "steel_l"
+     },
+     {
+      "kind": "bar",
+      "x1": -0.75,
+      "y1": -0.8,
+      "x2": -1.05,
+      "y2": -1.55,
+      "w": 0.13,
+      "color": "steel_d"
+     },
+     {
+      "kind": "rect",
+      "x": -1.15,
+      "y": -1.65,
+      "w": 0.24,
+      "h": 0.2,
+      "color": "steel_l",
+      "rad": 0.03
+     },
+     {
+      "kind": "circle",
+      "x": -0.15,
+      "y": -1.08,
+      "r": 0.16,
+      "color": "steel_l"
+     },
+     {
+      "kind": "line",
+      "x1": -0.55,
+      "y1": -1.2,
+      "x2": -0.8,
+      "y2": -1.75,
+      "w": 0.03,
+      "color": "steel_d"
+     },
+     {
+      "kind": "star",
+      "x": 0.0,
+      "y": -0.55,
+      "r": 0.16,
+      "color": "a",
+      "points": 5,
+      "inner": 0.45
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.25,
+        -0.05
+       ],
+       [
+        -0.4,
+        -0.05
+       ],
+       [
+        -0.5,
+        -0.2
+       ],
+       [
+        -1.2,
+        -0.2
+       ]
+      ],
+      "color": "a"
+     }
+    ]
+   },
+   "desc": "装甲与火力均衡的攻击车。75% 解锁机枪、150% 解锁迫击炮，过载时射速暴涨。",
+   "weight": 8.0
+  },
+  {
+   "role": "t4",
+   "name": "要塞炮台",
+   "hp": 3135.0,
+   "armor": 0.35,
+   "speed": 0,
+   "r": 34,
+   "squad": 1,
+   "cost": 20,
+   "mech": true,
+   "prefer": "struct",
+   "atk": {
+    "range": 330,
+    "cd": 4.5,
+    "air": true,
+    "aim": "densest",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "ballistic",
+      "dmg": 112.12,
+      "count": 3,
+      "splash": 50,
+      "max_targets": 5,
+      "splash_falloff": 1.0,
+      "flight": 0.7,
+      "proj": "shell",
+      "slow": [
+       0.35,
+       2.0
+      ]
+     }
+    ]
+   },
+   "atk2": {
+    "range": 280,
+    "cd": 4.0,
+    "air": true,
+    "aim": "nearest",
+    "unlock": 0,
+    "behaviors": [
+     {
+      "type": "hitscan",
+      "dmg": 24.38,
+      "count": 5,
+      "proj": "bullet"
+     }
+    ]
+   },
+   "weapons": [
+    {
+     "range": 320,
+     "cd": 4.0,
+     "air": false,
+     "aim": "densest",
+     "unlock": 150,
+     "behaviors": [
+      {
+       "type": "projectile",
+       "motion": "ballistic",
+       "dmg": 78.97,
+       "splash": 50,
+       "max_targets": 5,
+       "splash_falloff": 1.0,
+       "flight": 0.8,
+       "proj": "shell",
+       "dtype": "magic",
+       "slow": [
+        0.3,
+        1.5
+       ]
+      }
+     ]
+    },
+    {
+     "range": 380,
+     "cd": 24.0,
+     "air": true,
+     "aim": "nearest",
+     "unlock": 300,
+     "behaviors": [
+      {
+       "type": "projectile",
+       "motion": "homing",
+       "dmg": 34.12,
+       "count": 8,
+       "speed": 560,
+       "splash": 40,
+       "proj": "rocket"
+      }
+     ]
+    }
+   ],
+   "abilities": [
+    {
+     "name": "保护罩",
+     "cd": 60.0,
+     "unlock": 200,
+     "target": "self",
+     "behaviors": [
+      {
+       "type": "shield",
+       "amount": 3000,
+       "mode": "set"
+      }
+     ]
+    }
+   ],
+   "aura": {
+    "kind": "command",
+    "r": 300,
+    "hp_mult": 1.2,
+    "dmg_mult": 1.2,
+    "exclude_tier": 4
+   },
+   "deploy": {
+    "mode": "mid",
+    "ratio": 0.5
+   },
+   "thorns": 0.2,
+   "draw": {
+    "outline": "#0b0e13",
+    "outline_w": 0.05,
+    "shapes": [
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0.98,
+      "w": 5.2,
+      "h": 0.44,
+      "color": "d",
+      "alpha": 160
+     },
+     {
+      "kind": "rect",
+      "x": -2.05,
+      "y": 0.3,
+      "w": 4.1,
+      "h": 0.58,
+      "color": "steel_d",
+      "rad": 0.1
+     },
+     {
+      "kind": "rect",
+      "x": -1.85,
+      "y": 0.4,
+      "w": 3.7,
+      "h": 0.38,
+      "color": "dark",
+      "rad": 0.06
+     },
+     {
+      "kind": "ellipse",
+      "x": 0,
+      "y": -0.05,
+      "w": 3.6,
+      "h": 0.5,
+      "color": "d"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.65,
+        -0.15
+       ],
+       [
+        1.35,
+        -0.15
+       ],
+       [
+        1.15,
+        -1.2
+       ],
+       [
+        -1.35,
+        -1.2
+       ]
+      ],
+      "color": "p"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        -1.35,
+        -0.25
+       ],
+       [
+        1.1,
+        -0.25
+       ],
+       [
+        0.95,
+        -1.0
+       ],
+       [
+        -1.15,
+        -1.0
+       ]
+      ],
+      "color": "s"
+     },
+     {
+      "kind": "poly",
+      "pts": [
+       [
+        0.8,
+        -0.15
+       ],
+       [
+        1.35,
+        -0.15
+       ],
+       [
+        1.15,
+        -1.2
+       ],
+       [
+        0.95,
+        -1.0
+       ]
+      ],
+      "color": "pd"
+     },
+     {
+      "kind": "rect",
+      "x": -1.85,
+      "y": -1.0,
+      "w": 0.35,
+      "h": 0.5,
+      "color": "steel_d",
+      "rad": 0.05,
+      "mirror": true
+     },
+     {
+      "kind": "circle",
+      "x": -1.68,
+      "y": -0.78,
+      "r": 0.08,
+      "color": "a",
+      "mirror": true
+     },
+     {
+      "kind": "rect",
+      "x": -0.9,
+      "y": -1.35,
+      "w": 1.8,
+      "h": 0.2,
+      "color": "steel_d",
+      "rad": 0.05
+     },
+     {
+      "kind": "circle",
+      "x": -0.55,
+      "y": -1.45,
+      "r": 0.18,
+      "color": "steel_l"
+     },
+     {
+      "kind": "bar",
+      "x1": -0.2,
+      "y1": -1.5,
+      "x2": 0.2,
+      "y2": -1.5,
+      "w": 0.08,
+      "color": "a"
+     },
+     {
+      "kind": "line",
+      "x1": -1.0,
+      "y1": -1.2,
+      "x2": -1.3,
+      "y2": -1.9,
+      "w": 0.03,
+      "color": "steel_d"
+     },
+     {
+      "kind": "circle",
+      "x": -1.3,
+      "y": -1.92,
+      "r": 0.05,
+      "color": "a"
+     },
+     {
+      "kind": "star",
+      "x": -0.15,
+      "y": -0.65,
+      "r": 0.22,
+      "color": "a",
+      "points": 5,
+      "inner": 0.4
+     },
+     {
+      "kind": "circle",
+      "x": -1.8,
+      "y": 0.52,
+      "r": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": -0.9,
+      "y": 0.52,
+      "r": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 0.0,
+      "y": 0.52,
+      "r": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 0.9,
+      "y": 0.52,
+      "r": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 1.8,
+      "y": 0.52,
+      "r": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": -1.2,
+      "y": -0.32,
+      "r": 0.04,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": -0.8,
+      "y": -0.32,
+      "r": 0.04,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": -0.4,
+      "y": -0.32,
+      "r": 0.04,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 0.0,
+      "y": -0.32,
+      "r": 0.04,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 0.4,
+      "y": -0.32,
+      "r": 0.04,
+      "color": "steel_l"
+     },
+     {
+      "kind": "circle",
+      "x": 0.8,
+      "y": -0.32,
+      "r": 0.04,
+      "color": "steel_l"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.5,
+      "y1": -0.85,
+      "x2": 3.1,
+      "y2": -0.87,
+      "w": 0.17,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.55,
+      "y1": -0.82,
+      "x2": 3.05,
+      "y2": -0.84,
+      "w": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 3.02,
+      "y": -0.97,
+      "w": 0.28,
+      "h": 0.22,
+      "color": "dark",
+      "rad": 0.03
+     },
+     {
+      "kind": "bar",
+      "x1": 0.5,
+      "y1": -0.55,
+      "x2": 3.1,
+      "y2": -0.5700000000000001,
+      "w": 0.17,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.55,
+      "y1": -0.52,
+      "x2": 3.05,
+      "y2": -0.54,
+      "w": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 3.02,
+      "y": -0.67,
+      "w": 0.28,
+      "h": 0.22,
+      "color": "dark",
+      "rad": 0.03
+     },
+     {
+      "kind": "bar",
+      "x1": 0.5,
+      "y1": -0.25,
+      "x2": 3.1,
+      "y2": -0.27,
+      "w": 0.17,
+      "color": "steel_d"
+     },
+     {
+      "kind": "bar",
+      "x1": 0.55,
+      "y1": -0.22,
+      "x2": 3.05,
+      "y2": -0.24,
+      "w": 0.06,
+      "color": "steel_l"
+     },
+     {
+      "kind": "rect",
+      "x": 3.02,
+      "y": -0.37,
+      "w": 0.28,
+      "h": 0.22,
+      "color": "dark",
+      "rad": 0.03
+     }
+    ]
+   },
+   "desc": "不会移动的传奇要塞炮台：三联 406mm 主炮、机枪、迫击炮与导弹依次解锁。部署在前线与基地二分之一处，用指挥光环提升周围友军 20% 生命与伤害。",
+   "weight": 16.0
+  }
+ ],
+ "mythic": {
+  "name": "陆地巡洋舰",
+  "hp": 8075.0,
+  "armor": 0.45,
+  "speed": 28,
+  "r": 40,
+  "mech": true,
+  "prefer": "struct",
+  "atk": {
+   "range": 360,
+   "cd": 2.4,
+   "air": false,
+   "aim": "strongest",
+   "behaviors": [
+    {
+     "type": "projectile",
+     "motion": "homing",
+     "dmg": 117.0,
+     "splash": 80,
+     "max_targets": 4,
+     "splash_falloff": 1.0,
+     "speed": 560,
+     "proj": "shell"
+    }
+   ]
+  },
+  "atk2": {
+   "range": 280,
+   "cd": 0.8,
+   "air": true,
+   "aim": "nearest",
+   "behaviors": [
+    {
+     "type": "hitscan",
+     "dmg": 17.55,
+     "count": 2,
+     "proj": "bullet"
+    }
+   ]
+  },
+  "weapons": [
+   {
+    "range": 420,
+    "cd": 12.0,
+    "air": true,
+    "aim": "densest",
+    "behaviors": [
+     {
+      "type": "projectile",
+      "motion": "homing",
+      "dmg": 39.0,
+      "count": 10,
+      "speed": 480,
+      "splash": 50,
+      "proj": "rocket"
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "name": "salvo",
+    "cd": 18.0,
+    "r": 420,
+    "n": 8,
+    "dmg": 78.0,
+    "splash": 60
+   }
+  ],
+  "aura": {
+   "kind": "devotion",
+   "r": 280,
+   "val": 0.12
+  },
+  "draw": {
+   "outline": "#0b0e13",
+   "outline_w": 0.05,
+   "shapes": [
+    {
+     "kind": "ellipse",
+     "x": 0,
+     "y": 0.98,
+     "w": 6.4,
+     "h": 0.5,
+     "color": "d",
+     "alpha": 170
+    },
+    {
+     "kind": "rect",
+     "x": -2.9,
+     "y": 0.42,
+     "w": 5.8,
+     "h": 0.58,
+     "color": "steel_d",
+     "rad": 0.22
+    },
+    {
+     "kind": "rect",
+     "x": -2.7,
+     "y": 0.5,
+     "w": 5.4,
+     "h": 0.38,
+     "color": "dark",
+     "rad": 0.15
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       -2.75,
+       0.42
+      ],
+      [
+       2.75,
+       0.42
+      ],
+      [
+       2.45,
+       -0.4
+      ],
+      [
+       -2.45,
+       -0.4
+      ]
+     ],
+     "color": "p"
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       -2.5,
+       0.28
+      ],
+      [
+       2.5,
+       0.28
+      ],
+      [
+       2.3,
+       -0.28
+      ],
+      [
+       -2.3,
+       -0.28
+      ]
+     ],
+     "color": "s"
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       2.0,
+       -0.4
+      ],
+      [
+       2.75,
+       0.42
+      ],
+      [
+       2.3,
+       0.42
+      ],
+      [
+       1.65,
+       -0.35
+      ]
+     ],
+     "color": "s"
+    },
+    {
+     "kind": "rect",
+     "x": -2.7,
+     "y": -0.12,
+     "w": 0.22,
+     "h": 0.45,
+     "color": "steel_d",
+     "rad": 0.04,
+     "mirror": true
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       -0.95,
+       -0.45
+      ],
+      [
+       1.15,
+       -0.45
+      ],
+      [
+       1.0,
+       -1.25
+      ],
+      [
+       -0.8,
+       -1.25
+      ]
+     ],
+     "color": "s"
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       -0.75,
+       -0.55
+      ],
+      [
+       0.95,
+       -0.55
+      ],
+      [
+       0.85,
+       -1.15
+      ],
+      [
+       -0.65,
+       -1.15
+      ]
+     ],
+     "color": "p"
+    },
+    {
+     "kind": "rect",
+     "x": -0.65,
+     "y": -1.32,
+     "w": 1.5,
+     "h": 0.15,
+     "color": "steel_d",
+     "rad": 0.04
+    },
+    {
+     "kind": "bar",
+     "x1": 0.8,
+     "y1": -0.85,
+     "x2": 3.15,
+     "y2": -0.9,
+     "w": 0.17,
+     "color": "steel_d"
+    },
+    {
+     "kind": "bar",
+     "x1": 0.85,
+     "y1": -0.82,
+     "x2": 3.1,
+     "y2": -0.87,
+     "w": 0.06,
+     "color": "steel_l"
+    },
+    {
+     "kind": "rect",
+     "x": 3.08,
+     "y": -1.0,
+     "w": 0.28,
+     "h": 0.24,
+     "color": "dark",
+     "rad": 0.03
+    },
+    {
+     "kind": "circle",
+     "x": 2.0,
+     "y": -0.75,
+     "r": 0.38,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": 2.0,
+     "y": -0.75,
+     "r": 0.24,
+     "color": "s"
+    },
+    {
+     "kind": "bar",
+     "x1": 2.25,
+     "y1": -0.75,
+     "x2": 3.15,
+     "y2": -0.78,
+     "w": 0.1,
+     "color": "steel_l"
+    },
+    {
+     "kind": "rect",
+     "x": 3.1,
+     "y": -0.86,
+     "w": 0.18,
+     "h": 0.18,
+     "color": "dark",
+     "rad": 0.02
+    },
+    {
+     "kind": "circle",
+     "x": -2.0,
+     "y": -0.75,
+     "r": 0.36,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.0,
+     "y": -0.75,
+     "r": 0.22,
+     "color": "s"
+    },
+    {
+     "kind": "bar",
+     "x1": -2.25,
+     "y1": -0.75,
+     "x2": -3.05,
+     "y2": -0.78,
+     "w": 0.1,
+     "color": "steel_l"
+    },
+    {
+     "kind": "rect",
+     "x": -3.18,
+     "y": -0.86,
+     "w": 0.16,
+     "h": 0.16,
+     "color": "dark",
+     "rad": 0.02
+    },
+    {
+     "kind": "rect",
+     "x": -2.5,
+     "y": -1.15,
+     "w": 1.35,
+     "h": 0.35,
+     "color": "steel_d",
+     "rad": 0.05
+    },
+    {
+     "kind": "bar",
+     "x1": -2.55,
+     "y1": -0.95,
+     "x2": -1.15,
+     "y2": -0.95,
+     "w": 0.1,
+     "color": "steel_l"
+    },
+    {
+     "kind": "circle",
+     "x": -0.2,
+     "y": -1.42,
+     "r": 0.18,
+     "color": "steel_l"
+    },
+    {
+     "kind": "circle",
+     "x": 0.45,
+     "y": -1.42,
+     "r": 0.14,
+     "color": "steel_l"
+    },
+    {
+     "kind": "line",
+     "x1": -1.3,
+     "y1": -1.3,
+     "x2": -1.6,
+     "y2": -2.05,
+     "w": 0.03,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -1.6,
+     "y": -2.07,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "star",
+     "x": 0.1,
+     "y": -0.75,
+     "r": 0.24,
+     "color": "a",
+     "points": 5,
+     "inner": 0.4
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       -2.2,
+       -0.05
+      ],
+      [
+       -1.2,
+       -0.05
+      ],
+      [
+       -1.3,
+       -0.2
+      ],
+      [
+       -2.1,
+       -0.2
+      ]
+     ],
+     "color": "a"
+    },
+    {
+     "kind": "poly",
+     "pts": [
+      [
+       1.0,
+       -0.05
+      ],
+      [
+       2.1,
+       -0.05
+      ],
+      [
+       2.0,
+       -0.2
+      ],
+      [
+       0.9,
+       -0.2
+      ]
+     ],
+     "color": "a"
+    },
+    {
+     "kind": "circle",
+     "x": -2.4,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": -2.4,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": -1.9,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": -1.9,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": -1.4,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": -1.4,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": -0.9,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": -0.9,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": -0.4,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": -0.4,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": 0.1,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": 0.1,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": 0.6,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": 0.6,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": 1.1,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": 1.1,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": 1.6,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": 1.6,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": 2.1,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": 2.1,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "circle",
+     "x": 2.5,
+     "y": 0.7,
+     "r": 0.2,
+     "color": "steel"
+    },
+    {
+     "kind": "circle",
+     "x": 2.5,
+     "y": 0.7,
+     "r": 0.08,
+     "color": "dark"
+    },
+    {
+     "kind": "bar",
+     "x1": -2.42,
+     "y1": -1.1,
+     "x2": -2.77,
+     "y2": -1.75,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.78,
+     "y": -1.77,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -2.12,
+     "y1": -1.1,
+     "x2": -2.47,
+     "y2": -1.75,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.48,
+     "y": -1.77,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -1.8199999999999998,
+     "y1": -1.1,
+     "x2": -2.17,
+     "y2": -1.75,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.1799999999999997,
+     "y": -1.77,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -1.52,
+     "y1": -1.1,
+     "x2": -1.87,
+     "y2": -1.75,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -1.88,
+     "y": -1.77,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -2.42,
+     "y1": -1.2000000000000002,
+     "x2": -2.77,
+     "y2": -1.85,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.78,
+     "y": -1.87,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -2.12,
+     "y1": -1.2000000000000002,
+     "x2": -2.47,
+     "y2": -1.85,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.48,
+     "y": -1.87,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -1.8199999999999998,
+     "y1": -1.2000000000000002,
+     "x2": -2.17,
+     "y2": -1.85,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.1799999999999997,
+     "y": -1.87,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -1.52,
+     "y1": -1.2000000000000002,
+     "x2": -1.87,
+     "y2": -1.85,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -1.88,
+     "y": -1.87,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -2.42,
+     "y1": -1.3,
+     "x2": -2.77,
+     "y2": -1.9500000000000002,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.78,
+     "y": -1.9700000000000002,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -2.12,
+     "y1": -1.3,
+     "x2": -2.47,
+     "y2": -1.9500000000000002,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.48,
+     "y": -1.9700000000000002,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -1.8199999999999998,
+     "y1": -1.3,
+     "x2": -2.17,
+     "y2": -1.9500000000000002,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -2.1799999999999997,
+     "y": -1.9700000000000002,
+     "r": 0.05,
+     "color": "a"
+    },
+    {
+     "kind": "bar",
+     "x1": -1.52,
+     "y1": -1.3,
+     "x2": -1.87,
+     "y2": -1.9500000000000002,
+     "w": 0.07,
+     "color": "steel_d"
+    },
+    {
+     "kind": "circle",
+     "x": -1.88,
+     "y": -1.9700000000000002,
+     "r": 0.05,
+     "color": "a"
+    }
+   ]
+  },
+  "desc": "多炮塔陆地巡洋舰：中央重炮、前后副炮与喀秋莎火箭架。自身火力不追求极致，靠减伤光环和火箭齐射为大军压阵。",
+  "weight": 24.0
+ },
+ "ults": [
+  {
+   "name": "要塞齐射",
+   "cat": "清场",
+   "short": "主炮台在数秒内倾泻大量炮弹覆盖敌阵，最后三发重弹首发锁定最强敌人。",
+   "template": "tower_barrage",
+   "default": true,
+   "power": 1.0,
+   "crisis_power": 1.0,
+   "overrides": {
+    "shells": 30,
+    "gap": 0.12,
+    "duration": 2.8,
+    "dmg": 300,
+    "splash": 80,
+    "flight": 0.5,
+    "final_n": 3,
+    "final_dmg": 900,
+    "final_r": 190,
+    "final_stun": 2.0
+   }
+  },
+  {
+   "name": "钢铁洪流",
+   "cat": "召唤",
+   "short": "短时间内从地底/后方涌出大量卫盾部队，陆地巡洋舰压阵。",
+   "template": "undead_army",
+   "power": 1.0,
+   "crisis_power": 1.0,
+   "overrides": {
+    "warriors": 32,
+    "archers": 12,
+    "aboms": 4,
+    "invuln": 5.0,
+    "land_dmg": 250,
+    "land_r": 220
+   }
+  },
+  {
+   "name": "伪无敌力场",
+   "cat": "增益",
+   "short": "为全军套上短时间的高闪避力场（实际是极高闪避），让卫盾顶住反扑。",
+   "template": "elf_volley",
+   "power": 1.0,
+   "crisis_power": 1.0,
+   "overrides": {
+    "invuln": 8.0,
+    "root_r": 0,
+    "root_t": 0,
+    "rain_r": 0,
+    "arrows": 0,
+    "as_buff": 0,
+    "dmg_buff": 0,
+    "ev_buff": 0.75,
+    "heal": 0.1,
+    "buff_t": 8.0,
+    "rangers": 0,
+    "bears": 0
+   }
+  }
+ ]
+}
